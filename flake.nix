@@ -50,6 +50,7 @@
           sops-nix.nixosModules.sops
           ./modules/core.nix
           ./modules/tools.nix
+          ./modules/media.nix
         ];
       };
 

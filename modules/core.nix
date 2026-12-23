@@ -1,7 +1,7 @@
 {
   sops.age.keyFile = "/etc/sops/age/keys.txt";
 
-  # Shared static identity for media/download services (ready for Wave 2).
+  # Shared static identity for media/download services.
   users.groups.media = {
     gid = 950;
   };
@@ -9,6 +9,5 @@
     isSystemUser = true;
     uid = 950;
     group = "media";
-    home = "/var/lib/media";
   };
 }

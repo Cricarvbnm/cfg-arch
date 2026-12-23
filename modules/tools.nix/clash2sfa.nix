@@ -25,7 +25,6 @@
     after = wants;
 
     serviceConfig = {
-      Type = "simple";
       ExecStart = "${pkgs.clash2sfa}/bin/clash2sfa";
       EnvironmentFile = config.sops.secrets."clash2sfa-env".path;
       Environment = [
