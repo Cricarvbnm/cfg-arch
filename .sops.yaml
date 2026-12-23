@@ -1,0 +1,3 @@
+creation_rules:
+  - path_regex: secrets/.*
+    age: age1x2c9q9qkt6uqhzhqp7aft2r5600zj9vhxf8e530a96vz0kuyvuhq8t0hwj
