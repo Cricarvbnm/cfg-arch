@@ -1,4 +1,16 @@
 { config, pkgs, ... }:
+let
+  fontsConf = pkgs.writeText "jellyfin-fonts.conf" ''
+    <?xml version="1.0"?>
+    <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+    <fontconfig>
+      <dir>/storage/fonts</dir>
+      <dir>${pkgs.dejavu_fonts.minimal}</dir>
+      <include ignore_missing="yes">${pkgs.fontconfig.out}/etc/fonts/conf.d</include>
+      <cachedir>/var/cache/jellyfin/fontconfig</cachedir>
+    </fontconfig>
+  '';
+in
 {
   sops.secrets."proxy-env" = {
     sopsFile = ../../secrets/proxy.env;
@@ -32,7 +44,9 @@
       StateDirectoryMode = "0775";
       CacheDirectory = "jellyfin";
       CacheDirectoryMode = "0775";
-      ReadOnlyPaths = [ "/storage" ];
+      Environment = [
+        "FONTCONFIG_FILE=${fontsConf}"
+      ];
       EnvironmentFile = config.sops.secrets."proxy-env".path;
       # pkgs.jellyfin wrapper already supplies --ffmpeg and --webdir.
       ExecStart = "${pkgs.jellyfin}/bin/jellyfin --datadir /var/lib/jellyfin --configdir /var/lib/jellyfin/config --logdir /var/lib/jellyfin/log --cachedir /var/cache/jellyfin";
