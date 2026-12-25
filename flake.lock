@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "ani-stack": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798200609,
+        "narHash": "sha256-Hp3oQc3OjbmQeLycmHQreCq3L7WXUvrLs1NcuB25rns=",
+        "owner": "Cricarvbnm",
+        "repo": "ani-stack",
+        "rev": "dc5edb9f380a5e40d59911195947da595fa38d74",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Cricarvbnm",
+        "repo": "ani-stack",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -107,6 +123,7 @@
     },
     "root": {
       "inputs": {
+        "ani-stack": "ani-stack",
         "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix",
         "system-manager": "system-manager"

@@ -11,6 +11,10 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    ani-stack = {
+      url = "github:Cricarvbnm/ani-stack";
+      flake = false;
+    };
   };
 
   outputs =
@@ -19,6 +23,7 @@
       nixpkgs,
       system-manager,
       sops-nix,
+      ani-stack,
       ...
     }:
     let
@@ -40,6 +45,7 @@
 
       systemConfigs.default = system-manager.lib.makeSystemConfig {
         inherit overlays;
+        specialArgs = { inherit ani-stack; };
         modules = [
           {
             nixpkgs.hostPlatform = system;

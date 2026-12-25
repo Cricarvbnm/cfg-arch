@@ -1,9 +1,6 @@
 {
   imports = [
-    ./qbittorrent.nix
-    ./jellyfin.nix
+    ./ani-stack.nix
     ./stash.nix
-    ./ani-rss.nix
-    ./peerbanhelper.nix
   ];
 }
