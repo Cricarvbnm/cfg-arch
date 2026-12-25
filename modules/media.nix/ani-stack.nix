@@ -7,6 +7,9 @@
 let
   overrideYml = pkgs.writeText "ani-stack-override.yml" ''
     services:
+      qbittorrent:
+        volumes:
+          - /storage/media/video/Anime:/archive
       jellyfin:
         env_file:
           - ${config.sops.secrets."proxy-env".path}
