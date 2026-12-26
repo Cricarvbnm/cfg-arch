@@ -22,7 +22,6 @@
       Environment = [ "HOME=/var/lib/stash" ];
       ExecStart = "${pkgs.stash}/bin/stash --nobrowser --config /var/lib/stash/config.yml";
       Restart = "on-failure";
-      RestartSec = 5;
     };
   };
 }

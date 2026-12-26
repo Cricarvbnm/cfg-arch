@@ -97,6 +97,26 @@
         "type": "github"
       }
     },
+    "nav-ui": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798280965,
+        "narHash": "sha256-LuYIoualkfbM0Aive2CSRgpGj/k+9b0IHWS3HvdFoTY=",
+        "owner": "Cricarvbnm",
+        "repo": "nav-ui",
+        "rev": "5ff57f12e7b0510453d94d58f1fba722ad7600e4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Cricarvbnm",
+        "repo": "nav-ui",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795234589,
@@ -145,6 +165,7 @@
       "inputs": {
         "ani-stack": "ani-stack",
         "clash2sfa": "clash2sfa",
+        "nav-ui": "nav-ui",
         "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix",
         "system-manager": "system-manager"

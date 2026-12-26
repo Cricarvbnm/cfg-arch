@@ -31,7 +31,6 @@
       EnvironmentFile = config.sops.secrets."clash2sfa-env".path;
       User = "clash2sfa";
       Restart = "on-failure";
-      RestartSec = 3;
       NoNewPrivileges = true;
       PrivateTmp = true;
       ProtectSystem = "strict";

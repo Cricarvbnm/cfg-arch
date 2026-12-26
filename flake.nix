@@ -19,6 +19,10 @@
       url = "github:Cricarvbnm/clash2sfa";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nav-ui = {
+      url = "github:Cricarvbnm/nav-ui";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -28,12 +32,16 @@
       sops-nix,
       ani-stack,
       clash2sfa,
+      nav-ui,
       ...
     }:
     let
       system = "x86_64-linux";
       host = import ./host.nix;
-      overlays = [ clash2sfa.overlays.default ];
+      overlays = [
+        clash2sfa.overlays.default
+        nav-ui.overlays.default
+      ];
       pkgs = import nixpkgs {
         inherit system overlays;
       };
@@ -50,6 +58,7 @@
           }
           sops-nix.nixosModules.sops
           ./modules/core.nix
+          ./modules/caddy.nix
           ./modules/tools.nix
           ./modules/media.nix
         ];

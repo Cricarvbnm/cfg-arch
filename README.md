@@ -15,9 +15,11 @@ Instead of switching the entire OS to NixOS, `system-manager` manages systemd un
 ```mermaid
 flowchart LR
     CFG["cfg-arch (host.nix + modules/)"] --> SM["system-manager"]
-    SOPS["sops-nix (secrets/*.env)"] --> SM
+    SOPS["sops-nix (secrets/*)"] --> SM
     ANI["ani-stack (flake input)"] --> SM
     C2S["clash2sfa (flake input)"] --> SM
+    NAV["nav-ui (flake input)"] --> SM
+    SM --> SVC0["caddy.service (Caddy + nav-ui)"]
     SM --> SVC1["ani-stack.service (Docker Compose)"]
     SM --> SVC2["clash2sfa.service (127.0.0.1:18765)"]
     SM --> SVC3["stash.service"]
@@ -32,7 +34,10 @@ flowchart LR
 2. **Customize host & secrets**:
    - Edit [host.nix](host.nix) for your `media` UID/GID and mount/storage paths.
    - Replace the `age` public key in [.sops.yaml](.sops.yaml) with your own.
-   - Re-encrypt `secrets/clash2sfa.env` and `secrets/proxy.env` using `sops`:
+   - Re-encrypt `secrets/Caddyfile`, `secrets/topology.yaml`, `secrets/clash2sfa.env`, and `secrets/proxy.env` using `sops`:
+     - `secrets/Caddyfile`: references `{$NAV_UI_ROOT}` (the `pkgs.nav-ui` store path) and `{$NAV_TOPOLOGY_DIR}` (`/run/secrets`, decrypted tmpfs dir) so the encrypted config stays decoupled from Nix store hashes.
+     - `secrets/topology.yaml`: private topology data served at `/topology.yaml`.
+     - If you use Tailscale HTTPS certificates, set `TS_PERMIT_CERT_UID=caddy` in `/etc/default/tailscaled`.
      ```dotenv
      # secrets/clash2sfa.env
      TAILSCALE_AUTH_KEY=tskey-auth-...

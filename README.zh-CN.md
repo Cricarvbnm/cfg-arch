@@ -15,9 +15,11 @@
 ```mermaid
 flowchart LR
     CFG["cfg-arch（host.nix + modules/）"] --> SM["system-manager"]
-    SOPS["sops-nix（secrets/*.env）"] --> SM
+    SOPS["sops-nix（secrets/*）"] --> SM
     ANI["ani-stack（flake input）"] --> SM
     C2S["clash2sfa（flake input）"] --> SM
+    NAV["nav-ui（flake input）"] --> SM
+    SM --> SVC0["caddy.service（Caddy + nav-ui）"]
     SM --> SVC1["ani-stack.service（Docker Compose）"]
     SM --> SVC2["clash2sfa.service（127.0.0.1:18765）"]
     SM --> SVC3["stash.service"]
@@ -32,7 +34,10 @@ flowchart LR
 2. **修改个人参数与密钥**：
    - 在 [host.nix](host.nix) 中修改 `media` UID/GID 与挂载/存储路径。
    - 在 [.sops.yaml](.sops.yaml) 中替换为你的 `age` 公钥。
-   - 使用 `sops` 重新加密 `secrets/clash2sfa.env` 和 `secrets/proxy.env`（字段示例）：
+   - 使用 `sops` 重新加密 `secrets/Caddyfile`、`secrets/topology.yaml`、`secrets/clash2sfa.env` 和 `secrets/proxy.env`：
+     - `secrets/Caddyfile`：通过 `{$NAV_UI_ROOT}`（`pkgs.nav-ui` 的 store 路径）和 `{$NAV_TOPOLOGY_DIR}`（`/run/secrets` 内存解密目录）引用静态资源与拓扑配置，与 Nix store 哈希解耦。
+     - `secrets/topology.yaml`：通过 `/topology.yaml` 提供的私有拓扑配置。
+     - 若使用 Tailscale HTTPS 证书，请在 `/etc/default/tailscaled` 中设置 `TS_PERMIT_CERT_UID=caddy`。
      ```dotenv
      # secrets/clash2sfa.env
      TAILSCALE_AUTH_KEY=tskey-auth-...
