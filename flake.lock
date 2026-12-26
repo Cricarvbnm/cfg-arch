@@ -3,16 +3,36 @@
     "ani-stack": {
       "flake": false,
       "locked": {
-        "lastModified": 1798200609,
-        "narHash": "sha256-Hp3oQc3OjbmQeLycmHQreCq3L7WXUvrLs1NcuB25rns=",
+        "lastModified": 1798268165,
+        "narHash": "sha256-VOWiN2LF2px2LqthVEd93OTyeqATdWX7mj6t45wqD2U=",
         "owner": "Cricarvbnm",
         "repo": "ani-stack",
-        "rev": "dc5edb9f380a5e40d59911195947da595fa38d74",
+        "rev": "4c9569c561e427088719943f42d591d54fef6a2e",
         "type": "github"
       },
       "original": {
         "owner": "Cricarvbnm",
         "repo": "ani-stack",
+        "type": "github"
+      }
+    },
+    "clash2sfa": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798259620,
+        "narHash": "sha256-a3cy4foLHbuY8R9Xw9WbpJ4EV/BcBUHuniwPVhxL9P4=",
+        "owner": "Cricarvbnm",
+        "repo": "clash2sfa",
+        "rev": "fd90ae8d6b721b0f2e28d420e805bf8338777fc1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Cricarvbnm",
+        "repo": "clash2sfa",
         "type": "github"
       }
     },
@@ -124,6 +144,7 @@
     "root": {
       "inputs": {
         "ani-stack": "ani-stack",
+        "clash2sfa": "clash2sfa",
         "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix",
         "system-manager": "system-manager"

@@ -4,11 +4,6 @@ pkgs.mkShellNoCC {
     systemManager
     sops
     age
+    nixfmt
   ];
-
-  shellHook = ''
-    if [[ $- == *i* ]]; then
-      exec ${pkgs.fish}/bin/fish
-    fi
-  '';
 }
