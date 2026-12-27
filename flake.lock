@@ -23,11 +23,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798259620,
-        "narHash": "sha256-a3cy4foLHbuY8R9Xw9WbpJ4EV/BcBUHuniwPVhxL9P4=",
+        "lastModified": 1798379150,
+        "narHash": "sha256-fMi01EssquIqlyXujouPgnELNtGMQldN5rpgV9SRrpU=",
         "owner": "Cricarvbnm",
         "repo": "clash2sfa",
-        "rev": "fd90ae8d6b721b0f2e28d420e805bf8338777fc1",
+        "rev": "9283571ac50348376564c8a070307df8e3f77932",
         "type": "github"
       },
       "original": {
