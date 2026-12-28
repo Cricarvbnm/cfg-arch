@@ -34,18 +34,21 @@ flowchart LR
 2. **修改个人参数与密钥**：
    - 在 [host.nix](host.nix) 中修改 `media` UID/GID 与挂载/存储路径。
    - 在 [.sops.yaml](.sops.yaml) 中替换为你的 `age` 公钥。
-   - 使用 `sops` 重新加密 `secrets/Caddyfile`、`secrets/topology.yaml`、`secrets/clash2sfa.env` 和 `secrets/proxy.env`：
-     - `secrets/Caddyfile`：通过 `{$NAV_UI_ROOT}`（`pkgs.nav-ui` 的 store 路径）和 `{$NAV_TOPOLOGY_DIR}`（`/run/secrets` 内存解密目录）引用静态资源与拓扑配置，与 Nix store 哈希解耦。
+   - 使用 `sops` 重新加密 `secrets/secrets.yaml` 和 `secrets/topology.yaml`：
+     - `secrets/secrets.yaml`：YAML 格式的密钥，运行时通过 `sops.templates` 渲染到 `/run/secrets/rendered/*.env`。
      - `secrets/topology.yaml`：通过 `/topology.yaml` 提供的私有拓扑配置。
+     - Caddy 路由按模块通过 `services.caddy.tailscale.{subpaths,ports}` 就近声明，并引用 `{$TS_HOST}`、`{$TS_DOMAIN}`、`{$NAV_UI_ROOT}` 与 `{$NAV_TOPOLOGY_DIR}`，使生成的 Caddyfile 与密钥及 Nix store 哈希解耦。
      - 若使用 Tailscale HTTPS 证书，请在 `/etc/default/tailscaled` 中设置 `TS_PERMIT_CERT_UID=caddy`。
-     ```dotenv
-     # secrets/clash2sfa.env
-     TAILSCALE_AUTH_KEY=tskey-auth-...
-
-     # secrets/proxy.env
-     HTTP_PROXY=http://127.0.0.1:7890
-     HTTPS_PROXY=http://127.0.0.1:7890
-     NO_PROXY=127.0.0.1,localhost
+     ```yaml
+     # secrets/secrets.yaml
+     tailscale:
+       host: my-host
+       tailnet: tailxxxxxx.ts.net
+     clash2sfa:
+       tailscale_auth_key: tskey-auth-...
+     proxy:
+       url: http://127.0.0.1:7890
+       no_proxy: 127.0.0.1,localhost
      ```
 3. **应用配置**：
    ```bash
@@ -63,7 +66,7 @@ nix fmt -- --ci                             # 检查 Nix 格式化（CI 模式�
 nix flake check                             # 校验 Flake 求值
 nix build .#systemConfigs.default --no-link # 构建 system-manager 派生
 nix flake update                            # 更新 Flake 依赖
-sops secrets/proxy.env                      # 编辑加密配置
+sops secrets/secrets.yaml                   # 编辑加密配置
 ```
 
 ## 关联项目

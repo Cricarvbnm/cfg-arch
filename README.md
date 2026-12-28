@@ -34,18 +34,21 @@ flowchart LR
 2. **Customize host & secrets**:
    - Edit [host.nix](host.nix) for your `media` UID/GID and mount/storage paths.
    - Replace the `age` public key in [.sops.yaml](.sops.yaml) with your own.
-   - Re-encrypt `secrets/Caddyfile`, `secrets/topology.yaml`, `secrets/clash2sfa.env`, and `secrets/proxy.env` using `sops`:
-     - `secrets/Caddyfile`: references `{$NAV_UI_ROOT}` (the `pkgs.nav-ui` store path) and `{$NAV_TOPOLOGY_DIR}` (`/run/secrets`, decrypted tmpfs dir) so the encrypted config stays decoupled from Nix store hashes.
+   - Re-encrypt `secrets/secrets.yaml` and `secrets/topology.yaml` using `sops`:
+     - `secrets/secrets.yaml`: YAML secrets rendered at runtime into `/run/secrets/rendered/*.env` via `sops.templates`.
      - `secrets/topology.yaml`: private topology data served at `/topology.yaml`.
+     - Caddy routes are declared per-module via `services.caddy.tailscale.{subpaths,ports}` and reference `{$TS_HOST}`, `{$TS_DOMAIN}`, `{$NAV_UI_ROOT}`, and `{$NAV_TOPOLOGY_DIR}` so the generated Caddyfile stays decoupled from secrets and Nix store hashes.
      - If you use Tailscale HTTPS certificates, set `TS_PERMIT_CERT_UID=caddy` in `/etc/default/tailscaled`.
-     ```dotenv
-     # secrets/clash2sfa.env
-     TAILSCALE_AUTH_KEY=tskey-auth-...
-
-     # secrets/proxy.env
-     HTTP_PROXY=http://127.0.0.1:7890
-     HTTPS_PROXY=http://127.0.0.1:7890
-     NO_PROXY=127.0.0.1,localhost
+     ```yaml
+     # secrets/secrets.yaml
+     tailscale:
+       host: my-host
+       tailnet: tailxxxxxx.ts.net
+     clash2sfa:
+       tailscale_auth_key: tskey-auth-...
+     proxy:
+       url: http://127.0.0.1:7890
+       no_proxy: 127.0.0.1,localhost
      ```
 3. **Apply configuration**:
    ```bash
@@ -63,7 +66,7 @@ nix fmt -- --ci                             # Check Nix formatting (CI mode)
 nix flake check                            # Validate flake evaluation
 nix build .#systemConfigs.default --no-link # Build system-manager derivation
 nix flake update                           # Update flake inputs
-sops secrets/proxy.env                     # Edit an encrypted secret
+sops secrets/secrets.yaml                   # Edit encrypted secrets
 ```
 
 ## Related Projects

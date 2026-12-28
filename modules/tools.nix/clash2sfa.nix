@@ -7,9 +7,12 @@
     group = "clash2sfa";
   };
 
-  sops.secrets."clash2sfa-env" = {
-    sopsFile = ../../secrets/clash2sfa.env;
-    format = "binary";
+  sops.secrets."clash2sfa/tailscale_auth_key" = { };
+
+  sops.templates."clash2sfa.env" = {
+    content = ''
+      TAILSCALE_AUTH_KEY=${config.sops.placeholder."clash2sfa/tailscale_auth_key"}
+    '';
     owner = "clash2sfa";
     group = "clash2sfa";
     mode = "0400";
@@ -28,7 +31,7 @@
     serviceConfig = {
       ExecStart = "${pkgs.clash2sfa}/bin/clash2sfa";
       # Defaults to 127.0.0.1:18765; override HOST/PORT or TAILSCALE_AUTH_KEY here if needed.
-      EnvironmentFile = config.sops.secrets."clash2sfa-env".path;
+      EnvironmentFile = config.sops.templates."clash2sfa.env".path;
       User = "clash2sfa";
       Restart = "on-failure";
       NoNewPrivileges = true;
@@ -37,4 +40,8 @@
       ProtectHome = true;
     };
   };
+
+  services.caddy.tailscale.subpaths."/tools/clash2sfa" = ''
+    reverse_proxy 127.0.0.1:18765
+  '';
 }

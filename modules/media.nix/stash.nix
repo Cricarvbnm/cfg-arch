@@ -24,4 +24,8 @@
       Restart = "on-failure";
     };
   };
+
+  services.caddy.tailscale.ports."19999" = ''
+    reverse_proxy 127.0.0.1:9999
+  '';
 }
