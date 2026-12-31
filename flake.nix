@@ -27,6 +27,7 @@
 
   outputs =
     {
+      self,
       nixpkgs,
       system-manager,
       sops-nix,
@@ -62,6 +63,15 @@
           ./modules/tools.nix
           ./modules/media.nix
         ];
+      };
+
+      checks.${system} = {
+        system-config = self.systemConfigs.default;
+
+        formatting = pkgs.runCommand "check-formatting" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
+          find ${self} -type f -name '*.nix' -exec nixfmt --check {} +
+          touch $out
+        '';
       };
 
       devShells.${system}.default = import ./shell.nix {
