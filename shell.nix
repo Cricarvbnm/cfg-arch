@@ -5,5 +5,7 @@ pkgs.mkShellNoCC {
     sops
     age
     nixfmt
+    deadnix
+    statix
   ];
 }
