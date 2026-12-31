@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ani-stack,
   host,
@@ -10,7 +11,16 @@ let
     inherit pkgs host;
     proxyEnvPath = config.sops.templates."proxy.env".path;
   };
-  composeArgs = "-p ani-stack -f ${ani-stack}/compose.yml -f ${overrideYml} --env-file ${host.aniStack.envFile}";
+  composeArgs = lib.escapeShellArgs [
+    "-p"
+    "ani-stack"
+    "-f"
+    "${ani-stack}/compose.yml"
+    "-f"
+    "${overrideYml}"
+    "--env-file"
+    host.aniStack.envFile
+  ];
 in
 {
   sops.secrets = {
@@ -50,7 +60,10 @@ in
     ];
     unitConfig = {
       # Ensure storage mounts exist and fail fast instead of writing into an unmounted rootfs.
-      RequiresMountsFor = "${host.storage.root} ${host.storage.torrent}";
+      RequiresMountsFor = [
+        host.storage.root
+        host.storage.torrent
+      ];
       AssertPathIsMountPoint = [
         host.storage.root
         host.storage.torrent
@@ -61,7 +74,7 @@ in
       # container `restart: unless-stopped`; `oneshot` also defaults to infinite start timeout.
       Type = "oneshot";
       RemainAfterExit = true;
-      ExecStart = "${pkgs.docker-compose}/bin/docker-compose ${composeArgs} up -d";
+      ExecStart = "${pkgs.docker-compose}/bin/docker-compose ${composeArgs} up -d --remove-orphans";
       ExecStop = "${pkgs.docker-compose}/bin/docker-compose ${composeArgs} down";
     };
   };
